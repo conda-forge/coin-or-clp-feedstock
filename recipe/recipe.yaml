@@ -61,8 +61,15 @@ tests:
         - coin/ClpGubDynamicMatrix.hpp
         - coin/OsiClpSolverInterface.hpp
       lib:
-        - Clp
-        - OsiClp
+        - if: unix
+          then:
+            - Clp
+            - OsiClp
+      files:
+        - if: win
+          then:
+            - Library/lib/libClp.lib
+            - Library/lib/libOsiClp.lib
   - script:
       - echo ? | clp
 
