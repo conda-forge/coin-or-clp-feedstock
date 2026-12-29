@@ -1,0 +1,90 @@
+schema_version: 1
+
+context:
+  version: "1.17.11"
+
+package:
+  name: coin-or-clp
+  version: ${{ version }}
+
+source:
+  url: https://github.com/coin-or/Clp/archive/releases/${{ version }}.tar.gz
+  sha256: 2c078e174dc1a7a308e091b6256fb34b4017897fc140ea707ba207b2913ea46d
+  patches:
+    - 0001-Patch-for-downstream.patch
+
+build:
+  number: 3
+
+requirements:
+  build:
+    - if: unix
+      then: gnuconfig
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - ${{ compiler('cxx') }}
+    - if: unix
+      then:
+        - ${{ compiler('fortran') }}
+        - pkgconf
+        - make
+    - if: win
+      then:
+        - m2-make
+        - m2-pkg-config
+        - m2-grep
+        - m2-sed
+        - m2-bash
+        - m2-base
+  host:
+    - coin-or-utils
+    - coin-or-osi
+    - if: unix
+      then:
+        - blas-devel
+        - libblas
+        - libcblas
+        - liblapack
+        - liblapacke
+    - if: win
+      then: mkl-devel
+    - zlib
+    - bzip2
+  run_exports:
+    - ${{ pin_subpackage('coin-or-clp', lower_bound='x.x', upper_bound='x.x') }}
+  run_constraints:
+    - coincbc * *_metapackage
+
+tests:
+  - package_contents:
+      include:
+        - coin/ClpGubDynamicMatrix.hpp
+        - coin/OsiClpSolverInterface.hpp
+      lib:
+        - Clp
+        - OsiClp
+  - script:
+      - echo ? | clp
+
+about:
+  homepage: https://projects.coin-or.org/Clp
+  repository: https://github.com/coin-or/Clp
+  license: EPL-2.0
+  license_family: OTHER
+  license_file: LICENSE
+  summary: COIN-OR linear programming (Clp)
+  description: |
+    Clp (Coin-or linear programming) is an open-source linear programming solver.
+    It is primarily meant to be used as a callable library, but a basic,
+    stand-alone executable version is also available. It is designed to find
+    solutions of mathematical optimization problems of the form
+
+    minimize c'x such that lhs ≤ Ax ≤ rhs and lb ≤ x ≤ ub
+
+    CLP includes primal and dual Simplex solvers. Both dual and primal algorithms can use matrix storage methods provided by the user (0-1 and network matrices are already supported in addition to the default sparse matrix). The dual algorithm has Dantzig and Steepest edge row pivot choices; new ones may be provided by the user. The same is true for the column pivot choice of the primal algorithm. CLP also includes a barrier method for solving LPs.
+
+extra:
+  recipe-maintainers:
+    - wolfv
+    - tkralphs
+    - jschueller
