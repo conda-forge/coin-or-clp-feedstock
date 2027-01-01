@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "1.17.11"
+  version: "1.17.12"
 
 package:
   name: coin-or-clp
@@ -9,12 +9,12 @@ package:
 
 source:
   url: https://github.com/coin-or/Clp/archive/releases/${{ version }}.tar.gz
-  sha256: 2c078e174dc1a7a308e091b6256fb34b4017897fc140ea707ba207b2913ea46d
+  sha256: a518e72619d547ec201939605abf07a6161fcb8b942c9420475d097f32fe90e7
   patches:
     - 0001-Patch-for-downstream.patch
 
 build:
-  number: 3
+  number: 0
 
 requirements:
   build:
